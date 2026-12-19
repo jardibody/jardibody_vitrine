@@ -23,7 +23,6 @@
   --abricot: #f6a06b;
   --peche: #ffe1d0;
   --peche-pale: #fff2eb;
-  --peche-fonce: #ffc6a5;
 
   --vert-sombre: #3d472b;
   --vert-nuit: #272e1b;
@@ -32,7 +31,6 @@
   --vert-sauge: #7a8a5e;
   --vert-clair: #aebf92;
   --vert-pale: #e1eecc;
-  --vert-pale-2: #ccdbb2;
   --vert-blanc: #f0fae1;
 
   /* largeur du contenu, partagée par toutes les sections */
@@ -570,7 +568,7 @@ a:hover {
 
 .grille-videos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: clamp(18px, 1.8vw, 32px);
   margin-top: clamp(26px, 3vw, 52px);
 }
@@ -586,71 +584,17 @@ a:hover {
   color: var(--brun);
 }
 
-/* la vignette en attendant les vraies miniatures */
+/* la miniature toute seule, sans fond derrière */
 .vignette {
-  aspect-ratio: 16/9;
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: saturate(0.85);
 }
 
-.vignette-verte {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--vert-pale) 0 10px,
-    var(--vert-pale-2) 10px 20px
-  );
-}
-
-.vignette-peche {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--peche) 0 10px,
-    var(--peche-fonce) 10px 20px
-  );
-}
-
-.vignette-beige {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--beige) 0 10px,
-    var(--beige-bord) 10px 20px
-  );
-}
-
-/* un short est vertical : j'le centre en entier dans le cadre 16/9 */
+/* un short est vertical : j'limite la largeur sinon il est énorme */
 .vignette-short {
-  overflow: hidden;
-  filter: none;
-}
-
-.vignette-short img {
-  height: 100%;
-  width: auto;
-}
-
-.etiquette-vignette {
-  font-family: var(--police-mono);
-  font-size: clamp(11px, 0.8vw, 14px);
-  border-radius: 999px;
-  padding: 8px 16px;
-}
-
-.etiquette-verte {
-  color: var(--vert-moyen);
-  background: var(--vert-blanc);
-}
-
-.etiquette-peche {
-  color: var(--brun);
-  background: var(--peche-pale);
-}
-
-.etiquette-beige {
-  color: var(--texte-doux);
-  background: var(--creme-carte);
+  max-width: 260px;
 }
 
 .titre-video {
