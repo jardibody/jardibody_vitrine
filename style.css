@@ -566,17 +566,74 @@ a:hover {
   color: var(--brun);
 }
 
-.grille-videos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: clamp(18px, 1.8vw, 32px);
-  margin-top: clamp(26px, 3vw, 52px);
+.actions-videos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+.fleche {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  background: none;
+  color: var(--brun);
+  cursor: pointer;
+}
+
+.fleche:hover {
+  background: var(--peche);
+}
+
+/* le chevron : deux bords d'un carré qu'on tourne */
+.fleche::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+}
+
+.fleche-gauche::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.fleche-droite::before {
+  transform: translateX(-2px) rotate(45deg);
+}
+
+/* la fenêtre du carrousel : ce qui dépasse sur les côtés est caché */
+.carrousel {
+  margin-top: clamp(26px, 3vw, 52px);
+  overflow-x: clip;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.carrousel:active {
+  cursor: grabbing;
+}
+
+/* trois lignes communes à toutes les cartes : image, titre, sous-titre */
+.piste-videos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min-content;
+  grid-template-rows: repeat(3, auto);
+  gap: 14px clamp(18px, 1.8vw, 32px);
+  width: max-content;
+}
+
+/* la carte reprend les lignes de la piste, donc les textes sont alignés */
 .carte-video {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   color: var(--encre);
 }
 
@@ -584,17 +641,17 @@ a:hover {
   color: var(--brun);
 }
 
-/* la miniature toute seule, sans fond derrière */
+/* la miniature toute seule, centrée en hauteur par rapport à la plus haute */
 .vignette {
   display: block;
-  width: 100%;
+  align-self: center;
+  width: min(396px, 78vw);
   height: auto;
   border-radius: 20px;
 }
 
-/* un short est vertical : j'limite la largeur sinon il est énorme */
 .vignette-short {
-  max-width: 260px;
+  width: 220px;
 }
 
 .titre-video {

@@ -13,7 +13,7 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
   </head>
 
   <body>
@@ -176,35 +176,69 @@
             <span class="surtitre">La chaîne</span>
             <h2 class="gros-titre">Les dernières vidéos</h2>
           </div>
-          <a
-            href="https://www.youtube.com/@jardibody"
-            target="_blank"
-            rel="noopener"
-            class="bouton-tout-voir"
-            >Tout voir sur YouTube</a
-          >
+          <div class="actions-videos">
+            <button
+              type="button"
+              class="fleche fleche-gauche"
+              aria-label="Vidéo précédente"
+            ></button>
+            <button
+              type="button"
+              class="fleche fleche-droite"
+              aria-label="Vidéo suivante"
+            ></button>
+            <a
+              href="https://www.youtube.com/@jardibody"
+              target="_blank"
+              rel="noopener"
+              class="bouton-tout-voir"
+              >Tout voir sur YouTube</a
+            >
+          </div>
         </div>
 
-        <div class="grille-videos">
-          <a
-            href="https://www.youtube.com/shorts/BRcZJ6p79yc"
-            target="_blank"
-            rel="noopener"
-            class="carte-video"
-          >
-            <img
-              src="images/miniature_short_recolte_tomates.jpg"
-              alt="Miniature du short : un bac presque vide, puis rempli de tomates"
-              width="540"
-              height="960"
-              loading="lazy"
-              class="vignette vignette-short"
-            />
-            <h3 class="titre-video">
-              Souvenir d'été : la récolte de tomates au potager
-            </h3>
-            <span class="sous-titre-video">jardibody · short</span>
-          </a>
+        <!-- pour ajouter une vidéo : copier une carte, changer le lien, l'image
+             et le titre. Un short prend en plus la classe vignette-short -->
+        <div class="carrousel">
+          <div class="piste-videos">
+            <a
+              href="https://www.youtube.com/shorts/BRcZJ6p79yc"
+              target="_blank"
+              rel="noopener"
+              class="carte-video"
+            >
+              <img
+                src="images/miniature_short_recolte_tomates.jpg"
+                alt="Miniature du short : un bac presque vide, puis rempli de tomates"
+                width="540"
+                height="960"
+                class="vignette vignette-short"
+              />
+              <h3 class="titre-video">
+                Souvenir d'été : la récolte de tomates au potager
+              </h3>
+              <span class="sous-titre-video">jardibody · short</span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/watch?v=1KcxCxbuaC8"
+              target="_blank"
+              rel="noopener"
+              class="carte-video"
+            >
+              <img
+                src="images/miniature_presentation_jardibody.jpg"
+                alt="Miniature de la vidéo : 6 ans après, Fred dans son terrain en 2020 puis en 2026"
+                width="960"
+                height="540"
+                class="vignette"
+              />
+              <h3 class="titre-video">
+                6 ans après : d'un pré vide à mon potager (et à jardibody)
+              </h3>
+              <span class="sous-titre-video">jardibody · vidéo</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -339,5 +373,6 @@
     </div>
 
     <script src="app.js"></script>
+    <script src="carrousel.js"></script>
   </body>
 </html>
