@@ -6,8 +6,8 @@
     <title>jardibody — le potager adapté à ton corps</title>
 
     <!-- l'icône de l'onglet, et celle de l'écran d'accueil sur iPhone -->
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="images/icones/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/icones/apple-touch-icon.png" />
 
     <!-- les polices du site : Figtree pour tout, JetBrains Mono pour les petites étiquettes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,11 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=4" />
+
+    <!-- defer : les scripts attendent que la page soit lue, et gardent leur ordre -->
+    <script src="js/app.js" defer></script>
+    <script src="js/carrousel.js" defer></script>
   </head>
 
   <body>
@@ -212,7 +216,7 @@
               class="carte-video"
             >
               <img
-                src="images/miniature_short_recolte_tomates.jpg"
+                src="images/miniatures/miniature_short_recolte_tomates.jpg"
                 alt="Miniature du short : un bac presque vide, puis rempli de tomates"
                 width="540"
                 height="960"
@@ -231,7 +235,7 @@
               class="carte-video"
             >
               <img
-                src="images/miniature_presentation_jardibody.jpg"
+                src="images/miniatures/miniature_presentation_jardibody.jpg"
                 alt="Miniature de la vidéo : 6 ans après, Fred dans son terrain en 2020 puis en 2026"
                 width="960"
                 height="540"
@@ -250,7 +254,7 @@
               class="carte-video"
             >
               <img
-                src="images/miniature_poyon_motoculteur.jpg"
+                src="images/miniatures/miniature_poyon_motoculteur.jpg"
                 alt="Miniature de la vidéo : la poule Poyon, modèle 2023, moteur 2 pattes"
                 width="960"
                 height="540"
@@ -394,8 +398,5 @@
         <span class="mention-pied">Projet en construction · 2026</span>
       </footer>
     </div>
-
-    <script src="app.js"></script>
-    <script src="carrousel.js"></script>
   </body>
 </html>
