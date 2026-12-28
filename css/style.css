@@ -8,6 +8,7 @@
   --creme: #f5ead8;
   --creme-carte: #f9f4ed;
   --creme-fonce: #ebddc5;
+  --creme-voile: rgba(245, 234, 216, 0.5);
   --beige: #eee7db;
   --beige-bord: #dcd3c4;
 
@@ -42,16 +43,53 @@
 
   --police: "Figtree", system-ui, sans-serif;
   --police-mono: "JetBrains Mono", monospace;
+  --graisse-titre: 800;
+
+  /* les titres, du plus gros au plus petit */
+  --taille-h1: clamp(40px, 5.6vw, 104px);
+  --taille-h2: clamp(28px, 3.4vw, 62px);
+  --taille-h3: clamp(21px, 1.7vw, 32px);
+  --taille-h4: clamp(18px, 1.4vw, 27px);
+  --taille-h5: clamp(16px, 1.25vw, 24px);
+  --taille-h6: clamp(15px, 1.1vw, 21px);
+
+  /* les textes */
+  --texte-grand: clamp(16px, 1.15vw, 22px);
+  --texte-moyen: clamp(15px, 1.1vw, 21px);
+  --texte-normal: clamp(15px, 1.05vw, 20px);
+  --texte-petit: clamp(14px, 1vw, 18px);
+  --texte-mini: clamp(13px, 0.95vw, 17px);
+  --texte-etiquette: clamp(12px, 0.8vw, 15px);
+
+  /* les arrondis */
+  --arrondi-bloc: clamp(28px, 3vw, 56px);
+  --arrondi-carte: 28px;
+  --arrondi-petit: 24px;
+  --arrondi-pilule: 999px;
+
+  /* les espacements */
+  --espace-section: clamp(48px, 6vw, 120px);
+  --espace-bloc: clamp(32px, 4vw, 88px);
+  --espace-carte: clamp(24px, 2.4vw, 44px);
+  --espace-grand: clamp(28px, 3vw, 56px);
+  --espace-moyen: clamp(18px, 1.8vw, 32px);
+  --espace-petit: clamp(14px, 1.4vw, 24px);
+  --espace-liens: clamp(14px, 1.6vw, 28px);
 }
 
 /* --------------------------------------------------------------------------
    Base
    -------------------------------------------------------------------------- */
 
-html,
-body {
+/* j'remets tout à zéro une seule fois, ici */
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
   background: var(--creme);
 }
 
@@ -61,8 +99,54 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-* {
-  box-sizing: border-box;
+/* les titres : pour changer une taille, faut changer la variable en haut */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--graisse-titre);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: var(--taille-h1);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--taille-h2);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--taille-h3);
+}
+
+h4 {
+  font-size: var(--taille-h4);
+}
+
+h5 {
+  font-size: var(--taille-h5);
+}
+
+h6 {
+  font-size: var(--taille-h6);
+}
+
+/* mes listes ont leur propre style : j'vire les puces */
+ul {
+  list-style: none;
+}
+
+/* les champs et les boutons prennent pas la police tout seuls */
+button,
+input {
+  font-family: inherit;
 }
 
 a {
@@ -99,6 +183,13 @@ a:hover {
   }
 }
 
+/* même largeur, centrée, pour toutes les sections et le pied de page */
+main > section,
+.pied-de-page {
+  width: var(--largeur-page);
+  margin: 0 auto;
+}
+
 /* --------------------------------------------------------------------------
    Bandeau vert du haut
    -------------------------------------------------------------------------- */
@@ -112,8 +203,7 @@ a:hover {
 }
 
 .mot-logo {
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: 38px;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -148,7 +238,7 @@ a:hover {
   /* pleine largeur pour que le fond crème couvre tout, le contenu reste aligné sur la page */
   padding: clamp(20px, 2.4vw, 34px) calc((100% - var(--largeur-page)) / 2);
   /* crème transparent + flou sur ce qui passe dessous */
-  background: rgba(245, 234, 216, 0.5);
+  background: var(--creme-voile);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   /* reste collée en haut quand le bandeau vert est sorti de l'écran */
@@ -184,14 +274,12 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: 20px;
 }
 
 .nom-marque {
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: clamp(19px, 1.6vw, 27px);
   letter-spacing: -0.01em;
 }
@@ -199,10 +287,10 @@ a:hover {
 .menu {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(14px, 1.6vw, 28px);
+  gap: var(--espace-liens);
   margin-left: auto;
   align-items: center;
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: var(--texte-petit);
   font-weight: 500;
 }
 
@@ -219,9 +307,9 @@ a:hover {
   background: var(--orange);
   color: var(--peche-pale);
   padding: clamp(9px, 0.8vw, 14px) clamp(16px, 1.4vw, 26px);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   font-weight: 600;
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: var(--texte-petit);
   box-shadow: var(--ombre-legere);
 }
 
@@ -235,9 +323,7 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 .hero {
-  width: var(--largeur-page);
-  margin: 0 auto;
-  padding: clamp(28px, 4vw, 80px) 0 clamp(48px, 6vw, 120px);
+  padding: clamp(28px, 4vw, 80px) 0 var(--espace-section);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: clamp(32px, 4vw, 72px);
@@ -250,7 +336,7 @@ a:hover {
   gap: 8px;
   background: var(--vert-pale);
   color: var(--vert-sombre);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   padding: 8px 18px;
   font-size: clamp(13px, 0.9vw, 16px);
   font-weight: 600;
@@ -260,16 +346,11 @@ a:hover {
 .pastille-verte {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   background: var(--vert-olive);
 }
 
 .titre-hero {
-  font-family: var(--police);
-  font-weight: 800;
-  font-size: clamp(40px, 5.6vw, 104px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
   margin: clamp(20px, 2vw, 34px) 0 0;
   text-wrap: pretty;
 }
@@ -288,7 +369,7 @@ a:hover {
 }
 
 .phrase-dispo {
-  font-size: clamp(15px, 1.05vw, 20px);
+  font-size: var(--texte-normal);
   line-height: 1.6;
   color: var(--texte-doux);
   max-width: 28em;
@@ -306,9 +387,9 @@ a:hover {
   background: var(--orange);
   color: var(--peche-pale);
   padding: clamp(13px, 1.1vw, 20px) clamp(24px, 2vw, 38px);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   font-weight: 700;
-  font-size: clamp(15px, 1.1vw, 21px);
+  font-size: var(--texte-moyen);
   box-shadow: var(--ombre-carte);
 }
 
@@ -336,8 +417,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: 170px;
   overflow: hidden;
   box-shadow: var(--ombre-forte);
@@ -349,7 +429,7 @@ a:hover {
   bottom: clamp(-4px, 1vw, 24px);
   left: 0;
   background: var(--creme-carte);
-  border-radius: 28px;
+  border-radius: var(--arrondi-carte);
   padding: clamp(14px, 1.2vw, 22px) clamp(18px, 1.6vw, 28px);
   box-shadow: var(--ombre-forte);
   max-width: 78%;
@@ -364,10 +444,9 @@ a:hover {
 }
 
 .phrase-methode {
-  font-family: var(--police);
-  font-weight: 800;
-  font-size: clamp(16px, 1.25vw, 24px);
-  margin-top: 6px;
+  font-weight: var(--graisse-titre);
+  font-size: var(--taille-h5);
+  margin: 6px 0 0;
   line-height: 1.2;
 }
 
@@ -377,7 +456,8 @@ a:hover {
 
 .surtitre {
   font-family: var(--police-mono);
-  font-size: clamp(12px, 0.8vw, 15px);
+  line-height: normal;
+  font-size: var(--texte-etiquette);
   color: var(--gris-etiquette);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -389,12 +469,7 @@ a:hover {
 }
 
 .gros-titre {
-  font-family: var(--police);
-  font-weight: 800;
-  font-size: clamp(28px, 3.4vw, 62px);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  margin: clamp(14px, 1.4vw, 24px) 0 0;
+  margin: var(--espace-petit) 0 0;
 }
 
 .gros-titre-clair {
@@ -409,10 +484,8 @@ a:hover {
 
 .section-depart {
   background: var(--creme-fonce);
-  border-radius: clamp(28px, 3vw, 56px);
-  width: var(--largeur-page);
-  margin: 0 auto;
-  padding: clamp(32px, 4vw, 88px);
+  border-radius: var(--arrondi-bloc);
+  padding: var(--espace-bloc);
 }
 
 .section-depart .gros-titre {
@@ -424,14 +497,13 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: clamp(20px, 2.4vw, 44px);
-  margin-top: clamp(28px, 3vw, 56px);
+  margin-top: var(--espace-grand);
 }
 
 .texte-colonne {
-  font-size: clamp(16px, 1.15vw, 22px);
+  font-size: var(--texte-grand);
   line-height: 1.6;
   color: var(--texte);
-  margin: 0;
   text-wrap: pretty;
 }
 
@@ -440,26 +512,24 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 .section-fonctions {
-  width: var(--largeur-page);
-  margin: 0 auto;
-  padding: clamp(48px, 6vw, 120px) 0 0;
+  padding: var(--espace-section) 0 0;
 }
 
 .section-fonctions .gros-titre {
-  margin-bottom: clamp(28px, 3vw, 56px);
+  margin-bottom: var(--espace-grand);
   max-width: 20em;
 }
 
 .cartes-fonctions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: clamp(18px, 1.8vw, 32px);
+  gap: var(--espace-moyen);
 }
 
 .carte-fonction {
   background: var(--creme-carte);
-  border-radius: 28px;
-  padding: clamp(24px, 2.4vw, 44px);
+  border-radius: var(--arrondi-carte);
+  padding: var(--espace-carte);
   box-shadow: var(--ombre-carte);
   display: flex;
   flex-direction: column;
@@ -469,12 +539,11 @@ a:hover {
 .numero-rond {
   width: clamp(40px, 3.2vw, 60px);
   height: clamp(40px, 3.2vw, 60px);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: clamp(18px, 1.4vw, 26px);
 }
 
@@ -488,26 +557,17 @@ a:hover {
   color: var(--vert-sombre);
 }
 
-.titre-carte {
-  font-family: var(--police);
-  font-weight: 800;
-  font-size: clamp(21px, 1.7vw, 32px);
-  line-height: 1.15;
-  margin: 0;
-}
-
 .texte-carte {
-  font-size: clamp(15px, 1.05vw, 20px);
+  font-size: var(--texte-normal);
   line-height: 1.6;
   color: var(--texte);
-  margin: 0;
 }
 
 /* le bloc "plus tard" (caché par défaut) */
 .bloc-plus-tard {
-  margin-top: clamp(18px, 1.8vw, 32px);
+  margin-top: var(--espace-moyen);
   background: var(--vert-pale);
-  border-radius: 28px;
+  border-radius: var(--arrondi-carte);
   padding: clamp(22px, 2.2vw, 40px);
   display: flex;
   flex-wrap: wrap;
@@ -516,21 +576,20 @@ a:hover {
 }
 
 .texte-plus-tard {
-  font-size: clamp(15px, 1.05vw, 20px);
+  font-size: var(--texte-normal);
   line-height: 1.6;
   color: var(--vert-sombre);
-  margin: 0;
   flex: 1 1 320px;
 }
 
 .etiquette-plus-tard {
   font-family: var(--police-mono);
-  font-size: clamp(12px, 0.8vw, 15px);
+  font-size: var(--texte-etiquette);
   color: var(--vert-moyen);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 2px solid var(--vert-clair);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   padding: 8px 16px;
 }
 
@@ -539,9 +598,7 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 .section-videos {
-  width: var(--largeur-page);
-  margin: 0 auto;
-  padding: clamp(48px, 6vw, 120px) 0 0;
+  padding: var(--espace-section) 0 0;
 }
 
 .entete-videos {
@@ -556,7 +613,7 @@ a:hover {
   border: 2px solid var(--orange);
   color: var(--brun);
   padding: clamp(11px, 1vw, 16px) clamp(20px, 1.8vw, 32px);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   font-weight: 600;
   font-size: clamp(14px, 1.05vw, 19px);
 }
@@ -577,7 +634,6 @@ a:hover {
   place-items: center;
   width: 46px;
   height: 46px;
-  padding: 0;
   border: 2px solid var(--orange);
   border-radius: 50%;
   background: none;
@@ -625,7 +681,7 @@ a:hover {
   grid-auto-flow: column;
   grid-auto-columns: min-content;
   grid-template-rows: repeat(3, auto);
-  gap: 14px clamp(18px, 1.8vw, 32px);
+  gap: 14px var(--espace-moyen);
   width: max-content;
 }
 
@@ -655,11 +711,8 @@ a:hover {
 }
 
 .titre-video {
-  font-family: var(--police);
-  font-weight: 800;
-  font-size: clamp(18px, 1.4vw, 27px);
+  font-size: var(--taille-h4);
   line-height: 1.2;
-  margin: 0;
 }
 
 .sous-titre-video {
@@ -673,9 +726,7 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 .section-demarche {
-  width: var(--largeur-page);
-  margin: 0 auto;
-  padding: clamp(48px, 6vw, 120px) 0 0;
+  padding: var(--espace-section) 0 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: clamp(28px, 3.4vw, 64px);
@@ -683,7 +734,7 @@ a:hover {
 }
 
 .texte-demarche {
-  font-size: clamp(16px, 1.15vw, 22px);
+  font-size: var(--texte-grand);
   line-height: 1.6;
   color: var(--texte);
   max-width: 32em;
@@ -699,9 +750,9 @@ a:hover {
 }
 
 .tag {
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   padding: 8px 18px;
-  font-size: clamp(13px, 0.95vw, 17px);
+  font-size: var(--texte-mini);
   font-weight: 600;
 }
 
@@ -722,9 +773,15 @@ a:hover {
 
 .carte-journal {
   background: var(--creme-carte);
-  border-radius: 28px;
-  padding: clamp(24px, 2.4vw, 44px);
+  border-radius: var(--arrondi-carte);
+  padding: var(--espace-carte);
   box-shadow: var(--ombre-carte);
+}
+
+/* inline : le titre garde la même hauteur que les autres surtitres */
+.carte-journal .surtitre {
+  display: inline;
+  font-weight: 400;
 }
 
 .liste-journal {
@@ -744,7 +801,7 @@ a:hover {
 .puce {
   width: 12px;
   height: 12px;
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   flex: none;
   transform: translateY(-2px);
 }
@@ -762,7 +819,7 @@ a:hover {
 }
 
 .texte-journal {
-  font-size: clamp(15px, 1.05vw, 20px);
+  font-size: var(--texte-normal);
   line-height: 1.5;
   color: var(--texte);
 }
@@ -777,17 +834,15 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 .section-suivre {
-  width: var(--largeur-page);
-  margin: clamp(48px, 6vw, 120px) auto 0;
+  margin: var(--espace-section) auto 0;
   background: var(--vert-sombre);
-  border-radius: clamp(28px, 3vw, 56px);
-  padding: clamp(32px, 4vw, 88px);
+  border-radius: var(--arrondi-bloc);
+  padding: var(--espace-bloc);
   color: var(--vert-blanc);
 }
 
 .texte-suivre {
-  font-family: var(--police);
-  font-size: clamp(15px, 1.1vw, 21px);
+  font-size: var(--texte-moyen);
   line-height: 1.55;
   max-width: 40em;
   margin: clamp(14px, 1.4vw, 22px) 0 0;
@@ -797,12 +852,17 @@ a:hover {
 .cartes-reseaux {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: clamp(14px, 1.4vw, 24px);
+  gap: var(--espace-petit);
   margin-top: clamp(28px, 3vw, 52px);
 }
 
+/* la carte prend toute la hauteur de sa ligne */
+.cartes-reseaux li {
+  display: grid;
+}
+
 .carte-reseau {
-  border-radius: 24px;
+  border-radius: var(--arrondi-petit);
   padding: clamp(20px, 2vw, 34px);
   display: flex;
   flex-direction: column;
@@ -830,14 +890,13 @@ a:hover {
 }
 
 .nom-reseau {
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: clamp(19px, 1.5vw, 28px);
   line-height: 1.15;
 }
 
 .sous-nom-reseau {
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: var(--texte-petit);
   opacity: 0.9;
 }
 
@@ -847,20 +906,19 @@ a:hover {
 
 /* le bloc mail (caché par défaut) */
 .bloc-newsletter {
-  margin-top: clamp(24px, 2.4vw, 44px);
+  margin-top: var(--espace-carte);
   background: var(--vert-nuit);
-  border-radius: 24px;
+  border-radius: var(--arrondi-petit);
   padding: clamp(20px, 2vw, 36px);
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(14px, 1.4vw, 24px);
+  gap: var(--espace-petit);
   align-items: center;
 }
 
 .texte-newsletter {
-  margin: 0;
   flex: 1 1 280px;
-  font-size: clamp(15px, 1.05vw, 20px);
+  font-size: var(--texte-normal);
   line-height: 1.5;
   color: var(--vert-pale);
 }
@@ -875,10 +933,9 @@ a:hover {
   border: 2px solid var(--vert-moyen);
   background: var(--vert-sombre);
   color: var(--vert-blanc);
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   padding: 13px 22px;
-  font-family: var(--police);
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: var(--texte-petit);
   min-width: 220px;
 }
 
@@ -886,11 +943,10 @@ a:hover {
   background: var(--orange);
   color: var(--peche-pale);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--arrondi-pilule);
   padding: 13px 28px;
-  font-family: var(--police);
   font-weight: 700;
-  font-size: clamp(14px, 1vw, 18px);
+  font-size: var(--texte-petit);
   cursor: pointer;
 }
 
@@ -903,11 +959,10 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 .pied-de-page {
-  width: var(--largeur-page);
   margin: clamp(36px, 4vw, 72px) auto 0;
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(14px, 1.6vw, 28px);
+  gap: var(--espace-liens);
   align-items: center;
   justify-content: space-between;
   padding-top: clamp(20px, 2vw, 32px);
@@ -915,12 +970,11 @@ a:hover {
 }
 
 .nom-site {
-  font-family: var(--police);
-  font-weight: 800;
+  font-weight: var(--graisse-titre);
   font-size: clamp(17px, 1.3vw, 24px);
 }
 
 .mention-pied {
-  font-size: clamp(13px, 0.95vw, 17px);
+  font-size: var(--texte-mini);
   color: var(--texte-doux);
 }

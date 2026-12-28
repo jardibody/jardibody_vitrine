@@ -17,7 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
 
     <!-- defer : les scripts attendent que la page soit lue, et gardent leur ordre -->
     <script src="js/app.js" defer></script>
@@ -54,344 +54,354 @@
         </nav>
       </header>
 
-      <!-- le gros bloc d'accueil : texte à gauche, visuel à droite -->
-      <section id="top" class="hero">
-        <div class="hero-texte">
-          <span class="badge-construction">
-            <span class="pastille-verte"></span>
-            Application en construction · jardibody.com
-          </span>
+      <main>
+        <!-- le gros bloc d'accueil : texte à gauche, visuel à droite -->
+        <section id="top" class="hero">
+          <div class="hero-texte">
+            <span class="badge-construction">
+              <span class="pastille-verte"></span>
+              Application en construction · jardibody.com
+            </span>
 
-          <h1 class="titre-hero">
-            Continuer à cultiver,<br /><span class="morceau-brun"
-              >même quand le corps</span
-            ><br />ne suit plus.
-          </h1>
+            <h1 class="titre-hero">
+              Continuer à cultiver,<br /><span class="morceau-brun"
+                >même quand le corps</span
+              ><br />ne suit plus.
+            </h1>
 
-          <p class="phrase-hero">
-            jardibody est une application web qui aide à concevoir un potager
-            adapté à ce que ton corps peut faire et à l'espace que tu as.
-            Terrain, jardin, balcon.
-          </p>
+            <p class="phrase-hero">
+              jardibody est une application web qui aide à concevoir un potager
+              adapté à ce que ton corps peut faire et à l'espace que tu as.
+              Terrain, jardin, balcon.
+            </p>
 
-          <p class="phrase-dispo">
-            Elle n'est pas encore disponible. &#8203;Actuellement en
-            construction
-          </p>
+            <p class="phrase-dispo">
+              Elle n'est pas encore disponible. &#8203;Actuellement en
+              construction
+            </p>
 
-          <div class="zone-bouton">
-            <a
-              href="https://www.youtube.com/@jardibody"
-              target="_blank"
-              rel="noopener"
-              class="bouton-abonner"
-              >S'abonner à la chaîne</a
-            >
-          </div>
-        </div>
-
-        <div class="hero-visuel">
-          <div>
-            <span class="grosse-pastille"
-              >j<span class="part-body">b</span></span
-            >
-          </div>
-
-          <!-- la petite carte qui flotte en bas à gauche du visuel -->
-          <div class="carte-methode">
-            <div class="etiquette-methode">Méthode</div>
-            <div class="phrase-methode">
-              Rien n'entre dans l'application sans avoir été essayé sur un vrai
-              potager
+            <div class="zone-bouton">
+              <a
+                href="https://www.youtube.com/@jardibody"
+                target="_blank"
+                rel="noopener"
+                class="bouton-abonner"
+                >S'abonner à la chaîne</a
+              >
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- pourquoi le projet existe -->
-      <section id="projet" class="section-depart">
-        <span class="surtitre">Le point de départ</span>
-        <h2 class="gros-titre">
-          Un potager demande de se baisser, de porter, de s'agenouiller.
-          Beaucoup de gens arrêtent pour ça.
-        </h2>
-        <div class="deux-colonnes">
-          <p class="texte-colonne">
-            Dos fragile, arthrose, hernie, prothèse, mobilité réduite, ou
-            simplement l'âge. La plupart du temps, ce n'est pas l'envie qui
-            manque.
-          </p>
-          <p class="texte-colonne">
-            Ces obstacles ont des solutions concrètes. Elles existent déjà, mais
-            chacun doit les redécouvrir seul. jardibody les rassemble et les
-            applique à ton cas.
-          </p>
-        </div>
-      </section>
+          <div class="hero-visuel">
+            <div>
+              <span class="grosse-pastille"
+                >j<span class="part-body">b</span></span
+              >
+            </div>
 
-      <!-- les 3 promesses de l'appli -->
-      <section class="section-fonctions">
-        <span class="surtitre">Ce que l'application fera</span>
-        <h2 class="gros-titre">Un potager pensé à ta mesure.</h2>
-
-        <div class="cartes-fonctions">
-          <article class="carte-fonction">
-            <span class="numero-rond numero-peche">1</span>
-            <h3 class="titre-carte">Un plan pensé pour ton corps</h3>
-            <p class="texte-carte">
-              Tu indiques tes douleurs et tes gestes devenus difficiles.
-              L'application conçoit un plan de potager qui en tient compte,
-              avant même de parler de légumes.
-            </p>
-          </article>
-
-          <article class="carte-fonction">
-            <span class="numero-rond numero-vert">2</span>
-            <h3 class="titre-carte">
-              Une conception qui s'adapte à ton espace réel
-            </h3>
-            <p class="texte-carte">
-              Ville ou campagne, la même application. Même deux mètres de balcon
-              suffisent pour commencer.
-            </p>
-          </article>
-
-          <article class="carte-fonction">
-            <span class="numero-rond numero-peche">3</span>
-            <h3 class="titre-carte">Un jardin qui se nourrit lui-même</h3>
-            <p class="texte-carte">
-              Le compost nourrit la terre, le paillage garde l'eau, les plantes
-              se protègent entre elles. Tu arroses moins, tu portes moins, tu
-              dépenses moins.
-            </p>
-          </article>
-        </div>
-
-        <!-- bloc optionnel : caché par défaut (voir app.js) -->
-        <div class="bloc-plus-tard" data-bloc="details" hidden>
-          <p class="texte-plus-tard">
-            Et ensuite : la liste précise du matériel qu'il te faut pour
-            construire ce plan, et où le trouver près de chez toi.
-          </p>
-          <span class="etiquette-plus-tard">Plus tard</span>
-        </div>
-      </section>
-
-      <!-- les vidéos de la chaîne -->
-      <section id="videos" class="section-videos">
-        <div class="entete-videos">
-          <div>
-            <span class="surtitre">La chaîne</span>
-            <h2 class="gros-titre">Les dernières vidéos</h2>
+            <!-- la petite carte qui flotte en bas à gauche du visuel -->
+            <div class="carte-methode">
+              <p class="etiquette-methode">Méthode</p>
+              <p class="phrase-methode">
+                Rien n'entre dans l'application sans avoir été essayé sur un vrai
+                potager
+              </p>
+            </div>
           </div>
-          <div class="actions-videos">
-            <button
-              type="button"
-              class="fleche fleche-gauche"
-              aria-label="Vidéo précédente"
-            ></button>
-            <button
-              type="button"
-              class="fleche fleche-droite"
-              aria-label="Vidéo suivante"
-            ></button>
-            <a
-              href="https://www.youtube.com/@jardibody"
-              target="_blank"
-              rel="noopener"
-              class="bouton-tout-voir"
-              >Tout voir sur YouTube</a
-            >
-          </div>
-        </div>
+        </section>
 
-        <!-- pour ajouter une vidéo : copier une carte, changer le lien, l'image
-             et le titre. Un short prend en plus la classe vignette-short -->
-        <div class="carrousel">
-          <div class="piste-videos">
-            <a
-              href="https://www.youtube.com/shorts/BRcZJ6p79yc"
-              target="_blank"
-              rel="noopener"
-              class="carte-video"
-            >
-              <img
-                src="images/miniatures/miniature_short_recolte_tomates.jpg"
-                alt="Miniature du short : un bac presque vide, puis rempli de tomates"
-                width="540"
-                height="960"
-                class="vignette vignette-short"
-              />
-              <h3 class="titre-video">
-                Souvenir d'été : la récolte de tomates au potager
-              </h3>
-              <span class="sous-titre-video">jardibody · short</span>
-            </a>
-
-            <a
-              href="https://www.youtube.com/watch?v=1KcxCxbuaC8"
-              target="_blank"
-              rel="noopener"
-              class="carte-video"
-            >
-              <img
-                src="images/miniatures/miniature_presentation_jardibody.jpg"
-                alt="Miniature de la vidéo : 6 ans après, Fred dans son terrain en 2020 puis en 2026"
-                width="960"
-                height="540"
-                class="vignette"
-              />
-              <h3 class="titre-video">
-                6 ans après : d'un pré vide à mon potager (et à jardibody)
-              </h3>
-              <span class="sous-titre-video">jardibody · vidéo</span>
-            </a>
-
-            <a
-              href="https://www.youtube.com/watch?v=wLPm73RXsfk"
-              target="_blank"
-              rel="noopener"
-              class="carte-video"
-            >
-              <img
-                src="images/miniatures/miniature_poyon_motoculteur.jpg"
-                alt="Miniature de la vidéo : la poule Poyon, modèle 2023, moteur 2 pattes"
-                width="960"
-                height="540"
-                class="vignette"
-              />
-              <h3 class="titre-video">
-                J'ai remplacé mon motoculteur par une poule
-              </h3>
-              <span class="sous-titre-video">jardibody · vidéo</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- comment le projet est construit + où j'en suis -->
-      <section class="section-demarche">
-        <div>
-          <span class="surtitre">La démarche</span>
+        <!-- pourquoi le projet existe -->
+        <section id="projet" class="section-depart">
+          <span class="surtitre">Le point de départ</span>
           <h2 class="gros-titre">
-            Construit dans la terre, pas dans un bureau
+            Un potager demande de se baisser, de porter, de s'agenouiller.
+            Beaucoup de gens arrêtent pour ça.
           </h2>
-          <p class="texte-demarche">
-            Jardibody est développé par une seule personne, saison après saison.
-            Chaque solution proposée par l'application a d'abord été construite
-            et éprouvée sur un potager réel, en climat belge.
-            <br />
-            Pas de promesse théorique.
+          <div class="deux-colonnes">
+            <p class="texte-colonne">
+              Dos fragile, arthrose, hernie, prothèse, mobilité réduite, ou
+              simplement l'âge. La plupart du temps, ce n'est pas l'envie qui
+              manque.
+            </p>
+            <p class="texte-colonne">
+              Ces obstacles ont des solutions concrètes. Elles existent déjà, mais
+              chacun doit les redécouvrir seul. jardibody les rassemble et les
+              applique à ton cas.
+            </p>
+          </div>
+        </section>
+
+        <!-- les 3 promesses de l'appli -->
+        <section class="section-fonctions">
+          <span class="surtitre">Ce que l'application fera</span>
+          <h2 class="gros-titre">Un potager pensé à ta mesure.</h2>
+
+          <div class="cartes-fonctions">
+            <article class="carte-fonction">
+              <span class="numero-rond numero-peche">1</span>
+              <h3>Un plan pensé pour ton corps</h3>
+              <p class="texte-carte">
+                Tu indiques tes douleurs et tes gestes devenus difficiles.
+                L'application conçoit un plan de potager qui en tient compte,
+                avant même de parler de légumes.
+              </p>
+            </article>
+
+            <article class="carte-fonction">
+              <span class="numero-rond numero-vert">2</span>
+              <h3>
+                Une conception qui s'adapte à ton espace réel
+              </h3>
+              <p class="texte-carte">
+                Ville ou campagne, la même application. Même deux mètres de balcon
+                suffisent pour commencer.
+              </p>
+            </article>
+
+            <article class="carte-fonction">
+              <span class="numero-rond numero-peche">3</span>
+              <h3>Un jardin qui se nourrit lui-même</h3>
+              <p class="texte-carte">
+                Le compost nourrit la terre, le paillage garde l'eau, les plantes
+                se protègent entre elles. Tu arroses moins, tu portes moins, tu
+                dépenses moins.
+              </p>
+            </article>
+          </div>
+
+          <!-- bloc optionnel : caché par défaut (voir app.js) -->
+          <div class="bloc-plus-tard" data-bloc="details" hidden>
+            <p class="texte-plus-tard">
+              Et ensuite : la liste précise du matériel qu'il te faut pour
+              construire ce plan, et où le trouver près de chez toi.
+            </p>
+            <span class="etiquette-plus-tard">Plus tard</span>
+          </div>
+        </section>
+
+        <!-- les vidéos de la chaîne -->
+        <section id="videos" class="section-videos">
+          <header class="entete-videos">
+            <div>
+              <span class="surtitre">La chaîne</span>
+              <h2 class="gros-titre">Les dernières vidéos</h2>
+            </div>
+            <div class="actions-videos">
+              <button
+                type="button"
+                class="fleche fleche-gauche"
+                aria-label="Vidéo précédente"
+              ></button>
+              <button
+                type="button"
+                class="fleche fleche-droite"
+                aria-label="Vidéo suivante"
+              ></button>
+              <a
+                href="https://www.youtube.com/@jardibody"
+                target="_blank"
+                rel="noopener"
+                class="bouton-tout-voir"
+                >Tout voir sur YouTube</a
+              >
+            </div>
+          </header>
+
+          <!-- pour ajouter une vidéo : copier une carte, changer le lien, l'image
+               et le titre. Un short prend en plus la classe vignette-short -->
+          <div class="carrousel">
+            <div class="piste-videos">
+              <a
+                href="https://www.youtube.com/shorts/BRcZJ6p79yc"
+                target="_blank"
+                rel="noopener"
+                class="carte-video"
+              >
+                <img
+                  src="images/miniatures/miniature_short_recolte_tomates.jpg"
+                  alt="Miniature du short : un bac presque vide, puis rempli de tomates"
+                  width="540"
+                  height="960"
+                  class="vignette vignette-short"
+                />
+                <h3 class="titre-video">
+                  Souvenir d'été : la récolte de tomates au potager
+                </h3>
+                <span class="sous-titre-video">jardibody · short</span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/watch?v=1KcxCxbuaC8"
+                target="_blank"
+                rel="noopener"
+                class="carte-video"
+              >
+                <img
+                  src="images/miniatures/miniature_presentation_jardibody.jpg"
+                  alt="Miniature de la vidéo : 6 ans après, Fred dans son terrain en 2020 puis en 2026"
+                  width="960"
+                  height="540"
+                  class="vignette"
+                />
+                <h3 class="titre-video">
+                  6 ans après : d'un pré vide à mon potager (et à jardibody)
+                </h3>
+                <span class="sous-titre-video">jardibody · vidéo</span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/watch?v=wLPm73RXsfk"
+                target="_blank"
+                rel="noopener"
+                class="carte-video"
+              >
+                <img
+                  src="images/miniatures/miniature_poyon_motoculteur.jpg"
+                  alt="Miniature de la vidéo : la poule Poyon, modèle 2023, moteur 2 pattes"
+                  width="960"
+                  height="540"
+                  class="vignette"
+                />
+                <h3 class="titre-video">
+                  J'ai remplacé mon motoculteur par une poule
+                </h3>
+                <span class="sous-titre-video">jardibody · vidéo</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- comment le projet est construit + où j'en suis -->
+        <section class="section-demarche">
+          <div>
+            <span class="surtitre">La démarche</span>
+            <h2 class="gros-titre">
+              Construit dans la terre, pas dans un bureau
+            </h2>
+            <p class="texte-demarche">
+              Jardibody est développé par une seule personne, saison après saison.
+              Chaque solution proposée par l'application a d'abord été construite
+              et éprouvée sur un potager réel, en climat belge.
+              <br />
+              Pas de promesse théorique.
+            </p>
+            <ul class="les-tags">
+              <li class="tag tag-vert">Permaculture</li>
+              <li class="tag tag-peche">Système bouclé</li>
+              <li class="tag tag-beige">Climat belge</li>
+            </ul>
+          </div>
+
+          <!-- bloc optionnel : affiché par défaut (voir app.js) -->
+          <aside class="carte-journal" data-bloc="journal">
+            <h3 class="surtitre">Où j'en suis</h3>
+            <ul class="liste-journal">
+              <li class="ligne-journal">
+                <span class="puce puce-verte"></span>
+                <span class="texte-journal"
+                  >Nom, domaines et chaîne réservés</span
+                >
+              </li>
+              <li class="ligne-journal">
+                <span class="puce puce-verte"></span>
+                <span class="texte-journal">Base technique posée et testée</span>
+              </li>
+              <li class="ligne-journal">
+                <span class="puce puce-orange"></span>
+                <span class="texte-journal"
+                  >En cours : l'outil de conception du plan</span
+                >
+              </li>
+              <li class="ligne-journal">
+                <span class="puce puce-grise"></span>
+                <span class="texte-journal texte-journal-gris"
+                  >Ensuite : les premiers testeurs</span
+                >
+              </li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- où suivre le projet -->
+        <section id="suivre" class="section-suivre">
+          <span class="surtitre surtitre-clair">Suivre le projet</span>
+          <h2 class="gros-titre gros-titre-clair">
+            Où suivre JardiBody, comme tu préfères.
+          </h2>
+          <p class="texte-suivre">
+            Les vidéos et les résultats du potager sur YouTube, TikTok et
+            Instagram, les nouvelles sur Facebook. Chaque plateforme montre un
+            côté du projet <br />
+            Prends celle qui te convient.
           </p>
-          <div class="les-tags">
-            <span class="tag tag-vert">Permaculture</span>
-            <span class="tag tag-peche">Système bouclé</span>
-            <span class="tag tag-beige">Climat belge</span>
-          </div>
-        </div>
 
-        <!-- bloc optionnel : affiché par défaut (voir app.js) -->
-        <div class="carte-journal" data-bloc="journal">
-          <span class="surtitre">Où j'en suis</span>
-          <div class="liste-journal">
-            <div class="ligne-journal">
-              <span class="puce puce-verte"></span>
-              <span class="texte-journal"
-                >Nom, domaines et chaîne réservés</span
+          <ul class="cartes-reseaux">
+            <li>
+              <a
+                href="https://www.youtube.com/@jardibody"
+                target="_blank"
+                rel="noopener"
+                class="carte-reseau reseau-orange"
               >
-            </div>
-            <div class="ligne-journal">
-              <span class="puce puce-verte"></span>
-              <span class="texte-journal">Base technique posée et testée</span>
-            </div>
-            <div class="ligne-journal">
-              <span class="puce puce-orange"></span>
-              <span class="texte-journal"
-                >En cours : l'outil de conception du plan</span
+                <span class="nom-reseau">YouTube</span>
+                <span class="sous-nom-reseau"
+                  >@jardibody — les vidéos du potager</span
+                >
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.tiktok.com/@jardibody?lang=fr"
+                target="_blank"
+                rel="noopener"
+                class="carte-reseau reseau-vert"
               >
-            </div>
-            <div class="ligne-journal">
-              <span class="puce puce-grise"></span>
-              <span class="texte-journal texte-journal-gris"
-                >Ensuite : les premiers testeurs</span
+                <span class="nom-reseau">TikTok</span>
+                <span class="sous-nom-reseau sous-nom-vert"
+                  >@jardibody — les shorts</span
+                >
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.instagram.com/jardibody/"
+                target="_blank"
+                rel="noopener"
+                class="carte-reseau reseau-orange"
               >
+                <span class="nom-reseau">Instagram</span>
+                <span class="sous-nom-reseau">@jardibody — les photos</span>
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="https://www.facebook.com/profile.php?id=61594236533962"
+                target="_blank"
+                rel="noopener"
+                class="carte-reseau reseau-vert"
+              >
+                <span class="nom-reseau">Facebook</span>
+                <span class="sous-nom-reseau sous-nom-vert"
+                  >JardiBody — les nouvelles</span
+                >
+              </a>
+            </li>
+          </ul>
+
+          <!-- bloc optionnel : caché par défaut (voir app.js) -->
+          <div class="bloc-newsletter" data-bloc="newsletter" hidden>
+            <p class="texte-newsletter">
+              Prévenu au lancement, sans rien d'autre dans ta boîte mail.
+            </p>
+            <div class="zone-mail">
+              <input type="email" placeholder="ton@email.be" class="champ-mail" />
+              <button type="button" class="bouton-prevenir">Me prévenir</button>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- où suivre le projet -->
-      <section id="suivre" class="section-suivre">
-        <span class="surtitre surtitre-clair">Suivre le projet</span>
-        <h2 class="gros-titre gros-titre-clair">
-          Où suivre JardiBody, comme tu préfères.
-        </h2>
-        <p class="texte-suivre">
-          Les vidéos et les résultats du potager sur YouTube, TikTok et
-          Instagram, les nouvelles sur Facebook. Chaque plateforme montre un
-          côté du projet <br />
-          Prends celle qui te convient.
-        </p>
-
-        <div class="cartes-reseaux">
-          <a
-            href="https://www.youtube.com/@jardibody"
-            target="_blank"
-            rel="noopener"
-            class="carte-reseau reseau-orange"
-          >
-            <span class="nom-reseau">YouTube</span>
-            <span class="sous-nom-reseau"
-              >@jardibody — les vidéos du potager</span
-            >
-          </a>
-
-          <a
-            href="https://www.tiktok.com/@jardibody?lang=fr"
-            target="_blank"
-            rel="noopener"
-            class="carte-reseau reseau-vert"
-          >
-            <span class="nom-reseau">TikTok</span>
-            <span class="sous-nom-reseau sous-nom-vert"
-              >@jardibody — les shorts</span
-            >
-          </a>
-
-          <a
-            href="https://www.instagram.com/jardibody/"
-            target="_blank"
-            rel="noopener"
-            class="carte-reseau reseau-orange"
-          >
-            <span class="nom-reseau">Instagram</span>
-            <span class="sous-nom-reseau">@jardibody — les photos</span>
-          </a>
-
-          <a
-            href="https://www.facebook.com/profile.php?id=61594236533962"
-            target="_blank"
-            rel="noopener"
-            class="carte-reseau reseau-vert"
-          >
-            <span class="nom-reseau">Facebook</span>
-            <span class="sous-nom-reseau sous-nom-vert"
-              >JardiBody — les nouvelles</span
-            >
-          </a>
-        </div>
-
-        <!-- bloc optionnel : caché par défaut (voir app.js) -->
-        <div class="bloc-newsletter" data-bloc="newsletter" hidden>
-          <p class="texte-newsletter">
-            Prévenu au lancement, sans rien d'autre dans ta boîte mail.
-          </p>
-          <div class="zone-mail">
-            <input type="email" placeholder="ton@email.be" class="champ-mail" />
-            <button type="button" class="bouton-prevenir">Me prévenir</button>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <footer class="pied-de-page">
         <span class="nom-site">jardibody.com</span>
