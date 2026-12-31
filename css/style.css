@@ -38,6 +38,7 @@
   --logo-texte: #f5ead8;
   --logo-bord: transparent;
   --cadre-icone: rgba(255, 240, 220, 0.5); /* derrière les icônes des réseaux */
+  --cadre-icone-survol: rgba(255, 240, 220, 0.8);
 
   /* les petites étiquettes vertes */
   --etiquette-verte: var(--vert-pale);
@@ -1161,6 +1162,11 @@ main > section,
   padding: 9px;
   border-radius: 14px;
   background: var(--cadre-icone);
+}
+
+/* au survol le cadre s'éclaircit avec la carte, ça marque la sélection */
+.carte-reseau:hover .icone-reseau {
+  background: var(--cadre-icone-survol);
 }
 
 .reseau-orange {
