@@ -16,5 +16,13 @@ boutonTheme.addEventListener("click", () => {
   localStorage.setItem(CLE_THEME, theme);
 });
 
-// clair par défaut, sauf si la personne avait choisi le sombre
-appliquerTheme(localStorage.getItem(CLE_THEME) === "dark" ? "dark" : "light");
+// le choix fait avec le bouton gagne, sinon je suis le réglage de l'appareil (Windows, téléphone...)
+const appareilSombre = window.matchMedia("(prefers-color-scheme: dark)");
+
+function themeDeDepart() {
+  return localStorage.getItem(CLE_THEME) ?? (appareilSombre.matches ? "dark" : "light");
+}
+
+appliquerTheme(themeDeDepart());
+// si l'appareil change pendant la visite, je suis aussi
+appareilSombre.addEventListener("change", () => appliquerTheme(themeDeDepart()));
