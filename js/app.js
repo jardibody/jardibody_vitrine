@@ -49,25 +49,3 @@ document.querySelector(".menu").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") basculerMenu(false);
 });
-
-// les arrivées du haut de page : j'attends que tout soit chargé et que l'onglet
-// soit regardé, sinon ça se joue dans le vide
-const hero = document.querySelector(".hero");
-
-function lancerArrivees() {
-  if (document.hidden) return;
-  hero.classList.remove("en-attente");
-  document.removeEventListener("visibilitychange", lancerArrivees);
-}
-
-function pretALancer() {
-  document.addEventListener("visibilitychange", lancerArrivees);
-  lancerArrivees();
-}
-
-hero.classList.add("en-attente");
-// si une image traîne, on lance quand même après 3 s
-Promise.race([
-  new Promise((ok) => window.addEventListener("load", ok, { once: true })),
-  new Promise((ok) => setTimeout(ok, 3000)),
-]).then(pretALancer);

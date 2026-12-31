@@ -17,10 +17,12 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <link rel="stylesheet" href="css/style.css?v=11" />
+    <link rel="stylesheet" href="css/style.css?v=12" />
+    <link rel="stylesheet" href="css/animations.css?v=2" />
 
     <!-- defer : les scripts attendent que la page soit lue, et gardent leur ordre -->
     <script src="js/app.js" defer></script>
+    <script src="js/arrivees.js" defer></script>
     <script src="js/potager.js" defer></script>
     <script src="js/carrousel.js" defer></script>
   </head>
@@ -65,33 +67,33 @@
 
       <main>
         <!-- l'accueil : le texte et le logo arrivent, le potager vit en dessous.
-             arrive-gauche / droite / bas / rebond = d'où ça vient, ordre-N = quand -->
+             les classes arrive-... et ordre-N sont expliquées dans animations.css -->
         <section id="top" class="hero">
           <div class="hero-texte">
-            <p class="badge-construction arrive-gauche">
+            <p class="badge-construction arrive-gauche ordre-1">
               <span class="pastille-verte"></span>
               Application en construction · jardibody.com
             </p>
 
             <h1 class="titre-hero">
-              <span class="ligne-titre arrive-gauche ordre-1"
+              <span class="ligne-titre arrive-gauche ordre-2"
                 >Continuer à cultiver,</span
               >
-              <span class="ligne-titre morceau-brun arrive-gauche ordre-2"
+              <span class="ligne-titre morceau-brun arrive-gauche ordre-3"
                 >même quand le corps</span
               >
-              <span class="ligne-titre arrive-gauche ordre-3"
+              <span class="ligne-titre arrive-gauche ordre-4"
                 >ne suit plus.</span
               >
             </h1>
 
-            <p class="phrase-hero arrive-bas ordre-4">
+            <p class="phrase-hero arrive-herbe ordre-5">
               jardibody est une application web qui aide à concevoir un potager
               adapté à ce que ton corps peut faire et à l'espace que tu as.
               Terrain, jardin, balcon.
             </p>
 
-            <p class="phrase-dispo arrive-bas ordre-5">
+            <p class="phrase-dispo arrive-herbe ordre-6">
               Elle n'est pas encore disponible. &#8203;Actuellement en
               construction
             </p>
@@ -100,19 +102,19 @@
               href="https://www.youtube.com/@jardibody"
               target="_blank"
               rel="noopener"
-              class="bouton-abonner arrive-bas ordre-6"
+              class="bouton-abonner arrive-herbe ordre-7"
               >S'abonner à la chaîne</a
             >
           </div>
 
           <div class="hero-visuel">
-            <div class="arrive-droite ordre-1">
-              <span class="grosse-pastille"
+            <div class="arrive-tourne ordre-2">
+              <span class="grosse-pastille logo-flotte"
                 >j<span class="part-body">b</span></span
               >
             </div>
 
-            <div class="carte-methode arrive-rebond ordre-4">
+            <div class="carte-methode arrive-rebond ordre-5">
               <p class="etiquette-methode">Méthode</p>
               <p class="phrase-methode">
                 Rien n'entre dans l'application sans avoir été essayé sur un vrai
@@ -139,7 +141,7 @@
           </div>
         </section>
 
-        <!-- pourquoi le projet existe -->
+        <!-- pourquoi le projet existe : ce bloc est fixe, il s'anime pas -->
         <section id="projet" class="section-depart">
           <span class="surtitre">Le point de départ</span>
           <h2 class="gros-titre">
@@ -162,11 +164,11 @@
 
         <!-- les 3 promesses de l'appli -->
         <section class="section-fonctions">
-          <span class="surtitre">Ce que l'application fera</span>
-          <h2 class="gros-titre">Un potager pensé à ta mesure.</h2>
+          <span class="surtitre arrive-gauche">Ce que l'application fera</span>
+          <h2 class="gros-titre arrive-gauche">Un potager pensé à ta mesure.</h2>
 
           <div class="cartes-fonctions">
-            <article class="carte-fonction">
+            <article class="carte-fonction arrive-douce">
               <span class="numero-rond numero-peche">1</span>
               <h3>Un plan pensé pour ton corps</h3>
               <p class="texte-carte">
@@ -176,7 +178,7 @@
               </p>
             </article>
 
-            <article class="carte-fonction">
+            <article class="carte-fonction arrive-douce">
               <span class="numero-rond numero-vert">2</span>
               <h3>
                 Une conception qui s'adapte à ton espace réel
@@ -187,7 +189,7 @@
               </p>
             </article>
 
-            <article class="carte-fonction">
+            <article class="carte-fonction arrive-douce">
               <span class="numero-rond numero-peche">3</span>
               <h3>Un jardin qui se nourrit lui-même</h3>
               <p class="texte-carte">
@@ -212,10 +214,10 @@
         <section id="videos" class="section-videos">
           <header class="entete-videos">
             <div>
-              <span class="surtitre">La chaîne</span>
-              <h2 class="gros-titre">Les dernières vidéos</h2>
+              <span class="surtitre arrive-gauche">La chaîne</span>
+              <h2 class="gros-titre arrive-gauche">Les dernières vidéos</h2>
             </div>
-            <div class="actions-videos">
+            <div class="actions-videos arrive-douce">
               <button
                 type="button"
                 class="fleche fleche-gauche"
@@ -238,7 +240,7 @@
 
           <!-- pour ajouter une vidéo : copier une carte, changer le lien, l'image
                et le titre. Un short prend en plus la classe vignette-short -->
-          <div class="carrousel">
+          <div class="carrousel arrive-douce">
             <div class="piste-videos">
               <a
                 href="https://www.youtube.com/shorts/BRcZJ6p79yc"
@@ -303,18 +305,18 @@
         <!-- comment le projet est construit + où j'en suis -->
         <section class="section-demarche">
           <div>
-            <span class="surtitre">La démarche</span>
-            <h2 class="gros-titre">
+            <span class="surtitre arrive-gauche">La démarche</span>
+            <h2 class="gros-titre arrive-gauche">
               Construit dans la terre, pas dans un bureau
             </h2>
-            <p class="texte-demarche">
+            <p class="texte-demarche arrive-douce">
               Jardibody est développé par une seule personne, saison après saison.
               Chaque solution proposée par l'application a d'abord été construite
               et éprouvée sur un potager réel, en climat belge.
               <br />
               Pas de promesse théorique.
             </p>
-            <ul class="les-tags">
+            <ul class="les-tags arrive-douce">
               <li class="tag tag-vert">Permaculture</li>
               <li class="tag tag-peche">Système bouclé</li>
               <li class="tag tag-beige">Climat belge</li>
@@ -322,7 +324,7 @@
           </div>
 
           <!-- bloc optionnel : affiché par défaut (voir app.js) -->
-          <aside class="carte-journal" data-bloc="journal">
+          <aside class="carte-journal arrive-droite" data-bloc="journal">
             <h3 class="surtitre">Où j'en suis</h3>
             <ul class="liste-journal">
               <li class="ligne-journal">
@@ -353,11 +355,11 @@
 
         <!-- où suivre le projet -->
         <section id="suivre" class="section-suivre">
-          <span class="surtitre surtitre-clair">Suivre le projet</span>
-          <h2 class="gros-titre gros-titre-clair">
+          <span class="surtitre surtitre-clair arrive-gauche">Suivre le projet</span>
+          <h2 class="gros-titre gros-titre-clair arrive-gauche">
             Où suivre JardiBody, comme tu préfères.
           </h2>
-          <p class="texte-suivre">
+          <p class="texte-suivre arrive-douce">
             Les vidéos et les résultats du potager sur YouTube, TikTok et
             Instagram, les nouvelles sur Facebook. Chaque plateforme montre un
             côté du projet <br />
@@ -365,7 +367,7 @@
           </p>
 
           <ul class="cartes-reseaux">
-            <li>
+            <li class="arrive-douce">
               <a
                 href="https://www.youtube.com/@jardibody"
                 target="_blank"
@@ -379,7 +381,7 @@
               </a>
             </li>
 
-            <li>
+            <li class="arrive-douce">
               <a
                 href="https://www.tiktok.com/@jardibody?lang=fr"
                 target="_blank"
@@ -393,7 +395,7 @@
               </a>
             </li>
 
-            <li>
+            <li class="arrive-douce">
               <a
                 href="https://www.instagram.com/jardibody/"
                 target="_blank"
@@ -405,7 +407,7 @@
               </a>
             </li>
 
-            <li>
+            <li class="arrive-douce">
               <a
                 href="https://www.facebook.com/profile.php?id=61594236533962"
                 target="_blank"
