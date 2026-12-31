@@ -17,10 +17,11 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <link rel="stylesheet" href="css/style.css?v=12" />
-    <link rel="stylesheet" href="css/animations.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=17" />
+    <link rel="stylesheet" href="css/animations.css?v=3" />
 
     <!-- defer : les scripts attendent que la page soit lue, et gardent leur ordre -->
+    <script src="js/theme.js" defer></script>
     <script src="js/app.js" defer></script>
     <script src="js/arrivees.js" defer></script>
     <script src="js/potager.js" defer></script>
@@ -35,6 +36,39 @@
           <span class="pastille-jb">j<span class="part-body">b</span></span>
           <span class="nom-marque">jardi<span class="part-body">body</span></span>
         </a>
+
+        <!-- clair ou sombre (voir theme.js) -->
+        <button
+          type="button"
+          class="bouton-theme"
+          aria-label="Thème sombre"
+          aria-pressed="false"
+        >
+          <svg
+            class="icone-theme icone-soleil"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"
+            />
+          </svg>
+          <svg
+            class="icone-theme icone-lune"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
 
         <!-- le burger, visible seulement sur téléphone -->
         <button
@@ -125,19 +159,25 @@
 
           <!-- le potager animé (voir potager.js), du fond vers le devant -->
           <div class="potager" aria-hidden="true">
-            <img
-              class="herbe herbe-fond"
-              src="images/potager/herbe_fond.webp"
-              alt=""
-            />
+            <picture>
+              <source srcset="images/potager/herbe_fond.avif" type="image/avif" />
+              <img
+                class="herbe herbe-fond"
+                src="images/potager/herbe_fond.webp"
+                alt=""
+              />
+            </picture>
             <div class="planche tomate"></div>
             <div class="planche escargot"></div>
             <div class="planche poyo"></div>
-            <img
-              class="herbe herbe-devant"
-              src="images/potager/herbe_devant.webp"
-              alt=""
-            />
+            <picture>
+              <source srcset="images/potager/herbe_devant.avif" type="image/avif" />
+              <img
+                class="herbe herbe-devant"
+                src="images/potager/herbe_devant.webp"
+                alt=""
+              />
+            </picture>
           </div>
         </section>
 
@@ -374,9 +414,16 @@
                 rel="noopener"
                 class="carte-reseau reseau-orange"
               >
+                <img
+                  class="icone-reseau"
+                  src="images/icones/reseaux/youtube.svg"
+                  alt=""
+                  width="52"
+                  height="52"
+                />
                 <span class="nom-reseau">YouTube</span>
                 <span class="sous-nom-reseau"
-                  >@jardibody — les vidéos du potager</span
+                  >les vidéos du potager</span
                 >
               </a>
             </li>
@@ -388,9 +435,16 @@
                 rel="noopener"
                 class="carte-reseau reseau-vert"
               >
+                <img
+                  class="icone-reseau"
+                  src="images/icones/reseaux/tiktok.svg"
+                  alt=""
+                  width="52"
+                  height="52"
+                />
                 <span class="nom-reseau">TikTok</span>
                 <span class="sous-nom-reseau sous-nom-vert"
-                  >@jardibody — les shorts</span
+                  >les shorts</span
                 >
               </a>
             </li>
@@ -402,8 +456,15 @@
                 rel="noopener"
                 class="carte-reseau reseau-orange"
               >
+                <img
+                  class="icone-reseau"
+                  src="images/icones/reseaux/instagram.svg"
+                  alt=""
+                  width="52"
+                  height="52"
+                />
                 <span class="nom-reseau">Instagram</span>
-                <span class="sous-nom-reseau">@jardibody — les photos</span>
+                <span class="sous-nom-reseau">les photos</span>
               </a>
             </li>
 
@@ -414,9 +475,16 @@
                 rel="noopener"
                 class="carte-reseau reseau-vert"
               >
+                <img
+                  class="icone-reseau"
+                  src="images/icones/reseaux/facebook.svg"
+                  alt=""
+                  width="52"
+                  height="52"
+                />
                 <span class="nom-reseau">Facebook</span>
                 <span class="sous-nom-reseau sous-nom-vert"
-                  >JardiBody — les nouvelles</span
+                  >les nouvelles</span
                 >
               </a>
             </li>

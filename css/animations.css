@@ -119,6 +119,11 @@
   animation: logo-flotte 9s ease-in-out infinite;
 }
 
+/* hors de l'écran il s'arrête, ça sert à rien de le faire bouger */
+.en-attente .logo-flotte {
+  animation: none;
+}
+
 /* --------------------------------------------------------------------------
    L'ouverture de la page : plus lent, et chacun son tour
    -------------------------------------------------------------------------- */

@@ -33,6 +33,16 @@
   --vert-pale: #e1eecc;
   --vert-blanc: #f0fae1;
 
+  /* le logo jb garde ses couleurs dans les deux thèmes */
+  --logo-fond: #201e1d;
+  --logo-texte: #f5ead8;
+  --logo-bord: transparent;
+  --cadre-icone: rgba(255, 240, 220, 0.5); /* derrière les icônes des réseaux */
+
+  /* les petites étiquettes vertes */
+  --etiquette-verte: var(--vert-pale);
+  --etiquette-verte-texte: var(--vert-sombre);
+
   /* largeur du contenu, partagée par toutes les sections */
   --largeur-page: min(1240px, 92vw);
 
@@ -74,6 +84,30 @@
   --espace-moyen: clamp(18px, 1.8vw, 32px);
   --espace-petit: clamp(14px, 1.4vw, 24px);
   --espace-liens: clamp(14px, 1.6vw, 28px);
+}
+
+/* le thème sombre : les tons chocolat de lallemand.casa. Les oranges restent ceux
+   du clair. Je change que les couleurs, tout le reste suit */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --creme: #15110d;
+  --creme-fonce: #1e1711;
+  --creme-carte: #271e15;
+  --beige: #271e15;
+  --beige-bord: #4a3d2d;
+
+  --encre: #fffae1;
+  --texte: #ddd3b6;
+  --texte-doux: #b0a488;
+  --gris-etiquette: #b0a488;
+
+  --brun: var(--orange); /* le brun des textes se lit pas sur du sombre */
+  --peche: #2e1c11; /* fond des pastilles orange */
+
+  --logo-bord: #4a3d2d;
+  --etiquette-verte: var(--vert-sombre);
+  --etiquette-verte-texte: var(--vert-pale);
 }
 
 /* --------------------------------------------------------------------------
@@ -229,6 +263,7 @@ main > section,
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-right: auto; /* pousse tout le reste à droite */
   color: var(--vert-blanc);
 }
 
@@ -236,8 +271,8 @@ main > section,
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--encre);
-  color: var(--creme);
+  background: var(--logo-fond);
+  color: var(--logo-texte);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -280,6 +315,37 @@ main > section,
 .bouton-chaine:hover {
   background: var(--brun-clair);
   color: var(--peche-pale);
+}
+
+/* soleil ou lune : le thème vers lequel on va en cliquant */
+.bouton-theme {
+  order: 1; /* tout à droite, après les liens */
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--vert-moyen);
+  border-radius: 50%;
+  background: none;
+  color: var(--vert-blanc);
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.bouton-theme:hover {
+  border-color: var(--orange);
+  transform: rotate(25deg);
+}
+
+.icone-theme {
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme="dark"] .icone-lune,
+:root:not([data-theme="dark"]) .icone-soleil {
+  display: none;
 }
 
 .bouton-menu {
@@ -337,6 +403,10 @@ main > section,
     display: grid;
   }
 
+  .bouton-theme {
+    order: 0; /* juste avant le burger */
+  }
+
   /* les liens passent dans un volet sous la nav */
   .menu {
     display: none;
@@ -390,8 +460,8 @@ main > section,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--vert-pale);
-  color: var(--vert-sombre);
+  background: var(--etiquette-verte);
+  color: var(--etiquette-verte-texte);
   border-radius: var(--arrondi-pilule);
   padding: 8px 18px;
   font-size: clamp(13px, 0.9vw, 16px);
@@ -474,13 +544,15 @@ main > section,
   aspect-ratio: 1;
   border-radius: 28%;
   corner-shape: squircle;
-  background: var(--encre);
-  color: var(--creme);
+  background: var(--logo-fond);
+  color: var(--logo-texte);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: var(--graisse-titre);
   font-size: calc(var(--taille-logo) * 0.5);
+  /* un filet en sombre, sinon le noir se perd dans le fond */
+  outline: 2px solid var(--logo-bord);
   box-shadow: var(--ombre-forte);
 }
 
@@ -547,6 +619,8 @@ main > section,
   filter: blur(0.3px);
 }
 
+/* chaque planche existe en avif (léger) et en webp (secours pour les vieux
+   navigateurs) : un seul des deux est téléchargé */
 .planche {
   position: absolute;
   left: 0;
@@ -561,6 +635,10 @@ main > section,
   width: 154px;
   height: 202px;
   background-image: url("../images/potager/tomate_cycle.webp");
+  background-image: image-set(
+    url("../images/potager/tomate_cycle.avif") type("image/avif"),
+    url("../images/potager/tomate_cycle.webp") type("image/webp")
+  );
   background-size: 1078px 1616px;
   z-index: 5;
 }
@@ -570,6 +648,10 @@ main > section,
   width: 75px;
   height: 56px;
   background-image: url("../images/potager/escargot.webp");
+  background-image: image-set(
+    url("../images/potager/escargot.avif") type("image/avif"),
+    url("../images/potager/escargot.webp") type("image/webp")
+  );
   background-size: 450px 112px;
   z-index: 6;
 }
@@ -579,6 +661,10 @@ main > section,
   width: 96px;
   height: 112px;
   background-image: url("../images/potager/poyo.webp");
+  background-image: image-set(
+    url("../images/potager/poyo.avif") type("image/avif"),
+    url("../images/potager/poyo.webp") type("image/webp")
+  );
   background-size: 768px 112px;
   z-index: 7;
 }
@@ -747,8 +833,8 @@ main > section,
 }
 
 .numero-vert {
-  background: var(--vert-pale);
-  color: var(--vert-sombre);
+  background: var(--etiquette-verte);
+  color: var(--etiquette-verte-texte);
 }
 
 .texte-carte {
@@ -760,7 +846,7 @@ main > section,
 /* le bloc "plus tard" (caché par défaut) */
 .bloc-plus-tard {
   margin-top: var(--espace-moyen);
-  background: var(--vert-pale);
+  background: var(--etiquette-verte);
   border-radius: var(--arrondi-carte);
   padding: clamp(22px, 2.2vw, 40px);
   display: flex;
@@ -772,7 +858,7 @@ main > section,
 .texte-plus-tard {
   font-size: var(--texte-normal);
   line-height: 1.6;
-  color: var(--vert-sombre);
+  color: var(--etiquette-verte-texte);
   flex: 1 1 320px;
 }
 
@@ -951,8 +1037,8 @@ main > section,
 }
 
 .tag-vert {
-  background: var(--vert-pale);
-  color: var(--vert-sombre);
+  background: var(--etiquette-verte);
+  color: var(--etiquette-verte-texte);
 }
 
 .tag-peche {
@@ -1057,10 +1143,24 @@ main > section,
 
 .carte-reseau {
   border-radius: var(--arrondi-petit);
-  padding: clamp(20px, 2vw, 34px);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: clamp(18px, 1.6vw, 28px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  column-gap: 14px;
+  row-gap: 4px;
+}
+
+/* l'icône prend la hauteur des deux lignes de texte. Son cadre laisse passer la
+   couleur de la carte, en plus clair : ça détache le logo sans faire du blanc */
+.icone-reseau {
+  grid-row: span 2;
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--cadre-icone);
 }
 
 .reseau-orange {
