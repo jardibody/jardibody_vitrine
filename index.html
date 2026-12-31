@@ -17,95 +17,125 @@
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
-    <link rel="stylesheet" href="css/style.css?v=5" />
+    <link rel="stylesheet" href="css/style.css?v=11" />
 
     <!-- defer : les scripts attendent que la page soit lue, et gardent leur ordre -->
     <script src="js/app.js" defer></script>
+    <script src="js/potager.js" defer></script>
     <script src="js/carrousel.js" defer></script>
   </head>
 
   <body>
-    <!-- bandeau vert tout en haut avec juste le nom -->
-    <div class="bandeau-logo">
-      <span class="mot-logo">jardi<span class="part-body">body</span></span>
-    </div>
-
     <div class="page">
-      <!-- barre de nav -->
+      <!-- barre de nav : le logo et le nom à gauche, les liens à droite -->
       <header class="entete-site">
         <a href="#top" class="lien-logo">
-          <div>
-            <span class="pastille-jb">j<span class="part-body">b</span></span>
-          </div>
-          <span class="nom-marque">jardibody</span>
+          <span class="pastille-jb">j<span class="part-body">b</span></span>
+          <span class="nom-marque">jardi<span class="part-body">body</span></span>
         </a>
 
-        <nav class="menu">
-          <a href="#projet" class="lien-menu">Le projet</a>
-          <a href="#videos" class="lien-menu">Vidéos</a>
-          <a href="#suivre" class="lien-menu">Suivre</a>
-          <a
-            href="https://www.youtube.com/@jardibody"
-            target="_blank"
-            rel="noopener"
-            class="bouton-chaine"
-            >La chaîne YouTube</a
-          >
+        <!-- le burger, visible seulement sur téléphone -->
+        <button
+          type="button"
+          class="bouton-menu"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span class="barre-menu"></span>
+        </button>
+
+        <nav id="menu" class="menu">
+          <ul class="liens-menu">
+            <li><a href="#projet" class="lien-menu">Le projet</a></li>
+            <li><a href="#videos" class="lien-menu">Vidéos</a></li>
+            <li><a href="#suivre" class="lien-menu">Suivre</a></li>
+            <li>
+              <a
+                href="https://www.youtube.com/@jardibody"
+                target="_blank"
+                rel="noopener"
+                class="bouton-chaine"
+                >La chaîne YouTube</a
+              >
+            </li>
+          </ul>
         </nav>
       </header>
 
       <main>
-        <!-- le gros bloc d'accueil : texte à gauche, visuel à droite -->
+        <!-- l'accueil : le texte et le logo arrivent, le potager vit en dessous.
+             arrive-gauche / droite / bas / rebond = d'où ça vient, ordre-N = quand -->
         <section id="top" class="hero">
           <div class="hero-texte">
-            <span class="badge-construction">
+            <p class="badge-construction arrive-gauche">
               <span class="pastille-verte"></span>
               Application en construction · jardibody.com
-            </span>
+            </p>
 
             <h1 class="titre-hero">
-              Continuer à cultiver,<br /><span class="morceau-brun"
+              <span class="ligne-titre arrive-gauche ordre-1"
+                >Continuer à cultiver,</span
+              >
+              <span class="ligne-titre morceau-brun arrive-gauche ordre-2"
                 >même quand le corps</span
-              ><br />ne suit plus.
+              >
+              <span class="ligne-titre arrive-gauche ordre-3"
+                >ne suit plus.</span
+              >
             </h1>
 
-            <p class="phrase-hero">
+            <p class="phrase-hero arrive-bas ordre-4">
               jardibody est une application web qui aide à concevoir un potager
               adapté à ce que ton corps peut faire et à l'espace que tu as.
               Terrain, jardin, balcon.
             </p>
 
-            <p class="phrase-dispo">
+            <p class="phrase-dispo arrive-bas ordre-5">
               Elle n'est pas encore disponible. &#8203;Actuellement en
               construction
             </p>
 
-            <div class="zone-bouton">
-              <a
-                href="https://www.youtube.com/@jardibody"
-                target="_blank"
-                rel="noopener"
-                class="bouton-abonner"
-                >S'abonner à la chaîne</a
-              >
-            </div>
+            <a
+              href="https://www.youtube.com/@jardibody"
+              target="_blank"
+              rel="noopener"
+              class="bouton-abonner arrive-bas ordre-6"
+              >S'abonner à la chaîne</a
+            >
           </div>
 
           <div class="hero-visuel">
-            <div>
+            <div class="arrive-droite ordre-1">
               <span class="grosse-pastille"
                 >j<span class="part-body">b</span></span
               >
             </div>
 
-            <!-- la petite carte qui flotte en bas à gauche du visuel -->
-            <div class="carte-methode">
+            <div class="carte-methode arrive-rebond ordre-4">
               <p class="etiquette-methode">Méthode</p>
               <p class="phrase-methode">
                 Rien n'entre dans l'application sans avoir été essayé sur un vrai
                 potager
               </p>
             </div>
+          </div>
+
+          <!-- le potager animé (voir potager.js), du fond vers le devant -->
+          <div class="potager" aria-hidden="true">
+            <img
+              class="herbe herbe-fond"
+              src="images/potager/herbe_fond.webp"
+              alt=""
+            />
+            <div class="planche tomate"></div>
+            <div class="planche escargot"></div>
+            <div class="planche poyo"></div>
+            <img
+              class="herbe herbe-devant"
+              src="images/potager/herbe_devant.webp"
+              alt=""
+            />
           </div>
         </section>
 
